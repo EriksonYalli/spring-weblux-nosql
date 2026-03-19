@@ -1,0 +1,61 @@
+# Configuración para ambiente de desarrollo local
+# Renombra este archivo a application-dev.yml y usa: spring.profiles.active=dev
+
+spring:
+  profiles:
+    active: dev
+  
+  application:
+    name: spring-webflux-nosql-dev
+  
+  data:
+    mongodb:
+      # Para desarrollo local con MongoDB Community Edition instalado localmente:
+      # host: localhost
+      # port: 27017
+      # database: 00_erikson_yallico
+      
+      # O para MongoDB Atlas (recomendado):
+      uri: mongodb+srv://usuario:contraseña@cluster.mongodb.net/00_erikson_yallico?retryWrites=true&w=majority
+
+server:
+  port: 8080
+  shutdown: graceful
+
+# Logging más detallado para desarrollo
+logging:
+  level:
+    root: INFO
+    com.erikson: DEBUG
+    org.springframework.data.mongodb: DEBUG
+    org.springframework.web: DEBUG
+    org.mongodb.driver: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Springdoc OpenAPI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    try-it-out-enabled: true
+    show-metrics: true
+    display-request-duration: true
+    operations-sorter: method
+    tags-sorter: alpha
+    use-root-path: true
+  show-actuator: true
+  cache:
+    disabled: true
+
+# Actuator para monitoreo (desarrollo)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always

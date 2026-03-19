@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-webflux-nosql
+  
+  data:
+    mongodb:
+      # Configura tu URI de MongoDB Atlas aquí
+      # Formato: mongodb+srv://usuario:contraseña@cluster.mongodb.net/base_datos
+      uri: mongodb+srv://usuario:contraseña@cluster.mongodb.net/00_erikson_yallico
+      # Auto si prefieres parámetros separados:
+      # host: localhost
+      # port: 27017
+      # database: 00_erikson_yallico
+      # username: usuario
+      # password: contraseña
+      
+  webflux:
+    base-path: /api
+    path-pattern: /**
+
+server:
+  port: 8080
+
+# Configuración de logging
+logging:
+  level:
+    root: INFO
+    com.erikson: DEBUG
+    org.springframework.data.mongodb: DEBUG
+
+# Springdoc OpenAPI Swagger
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    show-metrics: true
+    display-request-duration: true
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: true

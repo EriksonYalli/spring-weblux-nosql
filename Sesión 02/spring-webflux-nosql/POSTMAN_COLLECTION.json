@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "Spring WebFlux Product API",
+    "description": "Collection for testing Spring WebFlux + MongoDB CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Laptop Dell XPS 13\",\n  \"description\": \"Laptop ultraportátil con procesador Intel Core i7 de última generación\",\n  \"price\": 1299.99,\n  \"stock\": 50,\n  \"category\": \"Electrónica\",\n  \"sku\": \"DELL-XPS-13-2024\",\n  \"imageUrl\": \"https://example.com/dell-xps-13.jpg\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "Create Product - iPhone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"iPhone 15 Pro\",\n  \"description\": \"Latest iPhone with advanced features and 5G support\",\n  \"price\": 999.99,\n  \"stock\": 100,\n  \"category\": \"Smartphones\",\n  \"sku\": \"IPHONE-15-PRO\",\n  \"imageUrl\": \"https://example.com/iphone15-pro.jpg\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Laptop Dell XPS 13 Updated\",\n  \"description\": \"Premium laptop with updated specs\",\n  \"price\": 1399.99,\n  \"stock\": 45,\n  \"category\": \"Electrónica\",\n  \"sku\": \"DELL-XPS-13-2024\",\n  \"imageUrl\": \"https://example.com/dell-xps-13-updated.jpg\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Search Products by Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/search?query=laptop",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "search"],
+          "query": [
+            {
+              "key": "query",
+              "value": "laptop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Products by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/category/Electrónica",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "category", "Electrónica"]
+        }
+      }
+    },
+    {
+      "name": "Get Products by Status - ACTIVE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/status/ACTIVE",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "status", "ACTIVE"]
+        }
+      }
+    },
+    {
+      "name": "Get Total Product Count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/count/total",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "count", "total"]
+        }
+      }
+    },
+    {
+      "name": "Get Product Count by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/count/category/Electrónica",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "count", "category", "Electrónica"]
+        }
+      }
+    },
+    {
+      "name": "Update Product Stock",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/{{product_id}}/stock?newStock=25",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "{{product_id}}", "stock"],
+          "query": [
+            {
+              "key": "newStock",
+              "value": "25"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "507f1f77bcf86cd799439011",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/service/ProductService.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/service/ProductServiceImpl.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/model/Product.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/ProductApplication.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/repository/ProductRepository.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/controller/ProductController.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/model/ProductStatus.java
+/home/erikyalli/CarpetaDeProyectos/Sesión 02/spring-webflux-nosql/src/main/java/com/erikson/product/config/MongoConfig.java
